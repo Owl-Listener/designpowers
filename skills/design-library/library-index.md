@@ -5,7 +5,7 @@ A browsable, offline snapshot of the [VoltAgent/awesome-design-md](https://githu
 - **Fetch URL for any entry:** `https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/<slug>/DESIGN.md`
 - **Preview URL (browser, for the human):** `https://getdesign.md/<slug>/design-md`
 - **Synced by:** `scripts/check-library-index.sh` (run weekly in CI) — if this snapshot drifts from upstream, that check fails.
-- **Snapshot:** 84 brands. The **live repo is authoritative** for actual fetches and for new additions — when pulling a file, resolve the slug against the live `design-md/` directory, not just this snapshot. Slugs are exact (note `runwayml`, `bmw-m`, `linear.app`, `mistral.ai`, `together.ai`, `opencode.ai`, `x.ai`, `cal`, `dell-1996`).
+- **Snapshot:** 83 brands. The **live repo is authoritative** for actual fetches and for new additions — when pulling a file, resolve the slug against the live `design-md/` directory, not just this snapshot. Slugs are exact (note `runwayml`, `bmw-m`, `linear.app`, `mistral.ai`, `together.ai`, `opencode.ai`, `x.ai`, `cal`, `dell-1996`).
 
 ## AI & LLM Platforms
 - **Claude** · `claude` · Warm terracotta accent, clean editorial layout
@@ -81,7 +81,6 @@ A browsable, offline snapshot of the [VoltAgent/awesome-design-md](https://githu
 - **Starbucks** · `starbucks` · Four-tier earth-green system, warm cream canvas, SoDoSans
 
 ## Media & Consumer Tech
-- **1win** · `1win` · Near-black canvas, vivid green action color, dense game-tile rails
 - **Al Jazeera** · `aljazeera` · Flat white paper, dense Roboto headlines, orange signature and live red
 - **Apple** · `apple` · Premium white space, SF Pro, cinematic imagery
 - **DJI** · `dji` · Studio product tiles, engineering-blue pills, tight Open Sans
@@ -110,3 +109,9 @@ A browsable, offline snapshot of the [VoltAgent/awesome-design-md](https://githu
 ## Retro Web · Nostalgia
 - **Dell (1996)** · `dell-1996` · Catalog-era web: black page frame, color-block ribbon cards, chunky Helvetica-Black over Times Roman, hand-cut GIF stickers
 - **Nintendo (2001)** · `nintendo-2001` · Y2K console-hardware aesthetic — beveled periwinkle chrome plates, halftone carbon command bar, signal-orange wayfinding
+
+## Excluded from this index
+
+Brands that exist upstream but are deliberately **not offered** by Designpowers. Do not list them in browse mode and do not fetch them from the live repo, even though the slug exists there. `scripts/check-library-index.sh` reads this list and skips these slugs when comparing against upstream.
+
+- excluded: `1win` — gambling (crypto casino and sportsbook)

@@ -36,7 +36,7 @@ The files are organised by category (AI/LLM platforms, Developer tools, Backend/
 1. **Read the pinned index `library-index.md`** (next to this skill) — a curated, offline snapshot of every brand grouped by category, with its exact slug. Match the user's brand to a slug there. No network call needed to browse or resolve.
 2. If exactly one obvious match, use its slug. If several plausible matches or none, **show the user the closest options from the index and let them pick** rather than fetching the wrong one.
 3. If the brand isn't in the index, offer the nearest sibling in the same category (e.g. "No Monzo, but Wise and Mastercard are in Fintech — want one of those as the base?") or fall back to `design-taste` to build from scratch.
-4. The pinned index is a snapshot; the **live repo is authoritative** for actual fetches and may have newer additions. If a user names something not in the snapshot, you may check the live `design-md/` directory before giving up.
+4. The pinned index is a snapshot; the **live repo is authoritative** for actual fetches and may have newer additions. If a user names something not in the snapshot, you may check the live `design-md/` directory before giving up. **Exception:** never offer or fetch a brand listed under "Excluded from this index" in `library-index.md` (e.g. gambling brands) — treat it as not available and offer a sibling instead.
 
 ### 2. Fetch the DESIGN.md
 
