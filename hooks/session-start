@@ -12,20 +12,39 @@ if [ ! -f "$SKILL_FILE" ]; then
   exit 0
 fi
 
-SKILL_CONTENT=$(cat "$SKILL_FILE" | sed 's/\\/\\\\/g' | sed 's/"/\\"/g' | sed ':a;N;$!ba;s/\n/\\n/g')
+# Turn text into the inside of a JSON string. Uses only bash built-ins, so it
+# behaves the same on macOS (BSD sed, bash 3.2) and Linux — no sed, jq or
+# python needed. Backslashes must be escaped first, or the later escapes
+# would be escaped twice.
+escape_for_json() {
+  local s="$1"
+  s="${s//\\/\\\\}"
+  s="${s//\"/\\\"}"
+  s="${s//$'\n'/\\n}"
+  s="${s//$'\r'/\\r}"
+  s="${s//$'\t'/\\t}"
+  printf '%s' "$s"
+}
+
+SKILL_CONTENT=$(escape_for_json "$(cat "$SKILL_FILE")")
+CONTEXT="EXTREMELY_IMPORTANT: The following skill MUST be followed in this session:\\n\\n${SKILL_CONTENT}"
 
 if [ -n "$CURSOR_SESSION" ]; then
   cat <<EOF
 {
   "role": "system",
-  "content": "EXTREMELY_IMPORTANT: The following skill MUST be followed in this session:\\n\\n${SKILL_CONTENT}"
+  "content": "${CONTEXT}"
 }
 EOF
 else
+  # Claude Code only adds SessionStart hook output to the session when it
+  # arrives as hookSpecificOutput.additionalContext.
   cat <<EOF
 {
-  "role": "user",
-  "content": "EXTREMELY_IMPORTANT: The following skill MUST be followed in this session:\\n\\n${SKILL_CONTENT}"
+  "hookSpecificOutput": {
+    "hookEventName": "SessionStart",
+    "additionalContext": "${CONTEXT}"
+  }
 }
 EOF
 fi
