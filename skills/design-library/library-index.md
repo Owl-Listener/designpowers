@@ -5,12 +5,13 @@ A browsable, offline snapshot of the [VoltAgent/awesome-design-md](https://githu
 - **Fetch URL for any entry:** `https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/<slug>/DESIGN.md`
 - **Preview URL (browser, for the human):** `https://getdesign.md/<slug>/design-md`
 - **Synced by:** `scripts/check-library-index.sh` (run weekly in CI) — if this snapshot drifts from upstream, that check fails.
-- **Snapshot:** 74 brands. The **live repo is authoritative** for actual fetches and for new additions — when pulling a file, resolve the slug against the live `design-md/` directory, not just this snapshot. Slugs are exact (note `runwayml`, `bmw-m`, `linear.app`, `mistral.ai`, `together.ai`, `opencode.ai`, `x.ai`, `cal`, `dell-1996`).
+- **Snapshot:** 83 brands. The **live repo is authoritative** for actual fetches and for new additions — when pulling a file, resolve the slug against the live `design-md/` directory, not just this snapshot. Slugs are exact (note `runwayml`, `bmw-m`, `linear.app`, `mistral.ai`, `together.ai`, `opencode.ai`, `x.ai`, `cal`, `dell-1996`).
 
 ## AI & LLM Platforms
 - **Claude** · `claude` · Warm terracotta accent, clean editorial layout
 - **Cohere** · `cohere` · Vibrant gradients, data-rich dashboard aesthetic
 - **ElevenLabs** · `elevenlabs` · Dark cinematic UI, audio-waveform aesthetics
+- **Jobright** · `jobright` · Spring-mint green, black pill buttons, condensed Titillium headlines
 - **Minimax** · `minimax` · Bold dark interface with neon accents
 - **Mistral AI** · `mistral.ai` · French-engineered minimalism, purple-toned
 - **Ollama** · `ollama` · Terminal-first, monochrome simplicity
@@ -35,6 +36,7 @@ A browsable, offline snapshot of the [VoltAgent/awesome-design-md](https://githu
 - **Composio** · `composio` · Modern dark with colorful integration icons
 - **HashiCorp** · `hashicorp` · Enterprise-clean, black and white
 - **MongoDB** · `mongodb` · Green leaf branding, developer-docs focus
+- **Oracle** · `oracle` · Warm neutral ladder, charcoal-only actions, red saved for the wordmark
 - **PostHog** · `posthog` · Playful hedgehog branding, developer-friendly dark UI
 - **Sanity** · `sanity` · Dark editorial marketing, 112px display type, coral-red accent
 - **Sentry** · `sentry` · Dark, data-dense dashboard, pink-purple accent
@@ -47,6 +49,7 @@ A browsable, offline snapshot of the [VoltAgent/awesome-design-md](https://githu
 - **Mintlify** · `mintlify` · Clean, green-accented, reading-optimized
 - **Notion** · `notion` · Warm minimalism, serif headings, soft surfaces
 - **Resend** · `resend` · Minimal dark theme, monospace accents
+- **SAP** · `sap` · White canvas, flat blue bands, application-frame chrome
 - **Slack** · `slack` · Present in the repo (not in the upstream README index); workplace-messaging brand
 - **Zapier** · `zapier` · Warm orange, friendly illustration-driven
 
@@ -63,6 +66,8 @@ A browsable, offline snapshot of the [VoltAgent/awesome-design-md](https://githu
 - **Coinbase** · `coinbase` · Clean blue identity, trust-focused, institutional feel
 - **Kraken** · `kraken` · Purple-accented dark UI, data-dense dashboards
 - **Mastercard** · `mastercard` · Warm cream canvas, orbital pill shapes, editorial warmth
+- **Mercury** · `mercury` · Ink-violet night world, indigo action pill, light custom sans
+- **NerdWallet** · `nerdwallet` · Deep spruce green, mint washes, near-square corners
 - **Revolut** · `revolut` · Sleek dark interface, gradient cards, fintech precision
 - **Stripe** · `stripe` · Signature purple gradients, weight-300 elegance
 - **Wise** · `wise` · Bright green accent, friendly and clear
@@ -70,15 +75,19 @@ A browsable, offline snapshot of the [VoltAgent/awesome-design-md](https://githu
 ## E-commerce & Retail
 - **Airbnb** · `airbnb` · Warm coral accent, photography-driven, rounded UI
 - **Meta** · `meta` · Photography-first, binary light/dark surfaces, Meta Blue CTAs
+- **mydealz** · `mydealz` · Dense white-card feed, hot and cold voting pill, brand green
 - **Nike** · `nike` · Monochrome UI, massive uppercase Futura, full-bleed photography
 - **Shopify** · `shopify` · Dark-first cinematic, neon green accent, ultra-light display type
 - **Starbucks** · `starbucks` · Four-tier earth-green system, warm cream canvas, SoDoSans
 
 ## Media & Consumer Tech
+- **Al Jazeera** · `aljazeera` · Flat white paper, dense Roboto headlines, orange signature and live red
 - **Apple** · `apple` · Premium white space, SF Pro, cinematic imagery
+- **DJI** · `dji` · Studio product tiles, engineering-blue pills, tight Open Sans
 - **HP** · `hp` · Pure white canvas, HP Electric Blue CTA, geometric Forma DJR Micro
 - **IBM** · `ibm` · Carbon design system, structured blue palette
 - **NVIDIA** · `nvidia` · Green-black energy, technical power aesthetic
+- **Oura** · `oura` · Warm paper cream, editorial serif, earth-tone accents
 - **Pinterest** · `pinterest` · Red accent, masonry grid, image-first
 - **PlayStation** · `playstation` · Three-surface channel layout, cyan hover-scale
 - **SpaceX** · `spacex` · Stark black-and-white, full-bleed imagery, futuristic
@@ -100,3 +109,9 @@ A browsable, offline snapshot of the [VoltAgent/awesome-design-md](https://githu
 ## Retro Web · Nostalgia
 - **Dell (1996)** · `dell-1996` · Catalog-era web: black page frame, color-block ribbon cards, chunky Helvetica-Black over Times Roman, hand-cut GIF stickers
 - **Nintendo (2001)** · `nintendo-2001` · Y2K console-hardware aesthetic — beveled periwinkle chrome plates, halftone carbon command bar, signal-orange wayfinding
+
+## Excluded from this index
+
+Brands that exist upstream but are deliberately **not offered** by Designpowers. Do not list them in browse mode and do not fetch them from the live repo, even though the slug exists there. `scripts/check-library-index.sh` reads this list and skips these slugs when comparing against upstream.
+
+- excluded: `1win` — gambling (crypto casino and sportsbook)
