@@ -1,0 +1,36 @@
+# Approved exceptions for scripts/check-contribution-safety.py.
+#
+# Only maintainers add entries here. A pull request from anyone else that
+# edits this file is asking to weaken the check, and is reviewed as such.
+#
+#   link: <host>[/<path prefix>]   an external link that may appear in the repo
+#   install-ok: <file or folder/>  a file where install commands are expected
+#   phrase-ok: <file or folder/>   a file that quotes act-behind-the-user phrasing
+#                                  on purpose, e.g. to warn an agent against it
+#
+# Keep each entry as narrow as it can be: prefer github.com/<owner>/<repo>
+# over github.com/<owner>, and a single file over a folder.
+
+# --- This project and its sibling collections
+link: github.com/owl-listener
+link: mcpercolates.substack.com
+
+# --- Credited inspiration
+link: github.com/obra/superpowers
+
+# --- The design library that the design-library skill reads from
+link: github.com/voltagent/awesome-design-md
+link: raw.githubusercontent.com/voltagent/awesome-design-md
+link: getdesign.md
+
+# --- Getting-started guide: tells a person how to install the agent itself
+install-ok: terminal-starter-guide-for-designers.md
+
+# --- README prose ("...go install Superpowers"), not a command
+install-ok: README.md
+
+# --- design-md mentions the DESIGN.md standard's own CLI, run on request
+install-ok: skills/design-md/SKILL.md
+
+# --- design-md quotes injection phrasing in order to tell the agent to ignore it
+phrase-ok: skills/design-md/SKILL.md

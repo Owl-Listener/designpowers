@@ -1,0 +1,26 @@
+name: Check contribution safety
+
+# Fails on anything that looks like product promotion or an unsafe instruction:
+# unapproved external links, install commands, tool servers, hidden characters
+# or comments. Runs on every pull request, whatever files it touches, because
+# the content being checked can be added anywhere.
+#
+# Uses `pull_request`, not `pull_request_target`: code from a fork runs with a
+# read-only token and no secrets.
+
+on:
+  workflow_dispatch: {}
+  pull_request: {}
+  push:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  safety:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check for promotion and unsafe instructions
+        run: python3 scripts/check-contribution-safety.py
