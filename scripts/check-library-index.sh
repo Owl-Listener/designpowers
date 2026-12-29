@@ -4,15 +4,24 @@
 # The pinned index (skills/design-library/library-index.md) is an offline
 # snapshot used for browsing without a network call. Upstream
 # (VoltAgent/awesome-design-md) adds and removes brands over time, so this
-# check flags drift: brands live upstream but missing from our index, or
-# slugs in our index that no longer exist upstream.
+# check compares the two:
+#
+#   - a slug in our index that no longer exists upstream FAILS the check: the
+#     skill would offer a brand it cannot fetch.
+#   - a brand upstream that is missing from our index is only REPORTED: nothing
+#     is broken, the offline menu is just behind. Upstream grows by several
+#     brands a week, so failing on this made the weekly run permanently red.
+#     Pass --strict to fail on it too, when refreshing the index.
 #
 # Brands listed under "Excluded from this index" are deliberately not offered
 # and are skipped when comparing against upstream.
 #
-# Exits non-zero on any drift so CI can catch it. Uses a blobless shallow
+# Uses a blobless shallow
 # clone (no API token, no rate limits, light download).
 set -euo pipefail
+
+STRICT=0
+[ "${1:-}" = "--strict" ] && STRICT=1
 
 REPO="https://github.com/VoltAgent/awesome-design-md.git"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -54,25 +63,35 @@ echo "Live brands: $live_count   Pinned brands: $pin_count"
 missing="$(comm -23 <(echo "$live") <(echo "$pinned") || true)"   # upstream, not in index
 stale="$(comm -13 <(echo "$live") <(echo "$pinned") || true)"     # index, not upstream
 
-drift=0
-if [ -n "$missing" ]; then
-  drift=1
-  echo ""
-  echo "DRIFT — new upstream brands missing from the pinned index:"
-  echo "$missing" | sed 's/^/  + /'
-fi
+failed=0
 if [ -n "$stale" ]; then
-  drift=1
+  failed=1
   echo ""
-  echo "DRIFT — pinned index slugs no longer in the upstream library:"
+  echo "FAIL — pinned index slugs no longer in the upstream library:"
   echo "$stale" | sed 's/^/  - /'
 fi
-
-if [ "$drift" -ne 0 ]; then
+if [ -n "$missing" ]; then
+  missing_count="$(echo "$missing" | grep -c .)"
   echo ""
-  echo "The pinned index has drifted from upstream. Update"
-  echo "skills/design-library/library-index.md to match, then re-run this check."
+  echo "BEHIND — $missing_count upstream brand(s) not yet in the pinned index:"
+  echo "$missing" | sed 's/^/  + /'
+  if [ "$STRICT" -eq 1 ]; then
+    failed=1
+  elif [ -n "${GITHUB_ACTIONS:-}" ]; then
+    # Shows as a yellow notice on the workflow run, without failing it.
+    echo "::warning title=Design library index is behind::$missing_count upstream brand(s) are not in skills/design-library/library-index.md. Review them before adding: upstream is an outside collection."
+  fi
+fi
+
+if [ "$failed" -ne 0 ]; then
+  echo ""
+  echo "Update skills/design-library/library-index.md, then re-run this check."
   exit 1
 fi
 
-echo "OK — pinned index matches the live library ($live_count brands)."
+if [ -n "$missing" ]; then
+  echo ""
+  echo "OK — every pinned brand still exists upstream (index is behind; see above)."
+else
+  echo "OK — pinned index matches the live library ($live_count brands)."
+fi
