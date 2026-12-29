@@ -1,8 +1,9 @@
 name: Check design library index
 
-# Keeps the pinned offline index (skills/design-library/library-index.md) in
-# sync with the upstream VoltAgent/awesome-design-md library. Runs weekly to
-# catch upstream additions/removals, and on any PR that touches the skill.
+# Checks the pinned offline index (skills/design-library/library-index.md)
+# against the upstream VoltAgent/awesome-design-md library. Fails when a pinned
+# brand has been removed upstream; only warns when upstream has brands the
+# index lacks. Runs weekly, and on any PR that touches the skill.
 
 on:
   schedule:

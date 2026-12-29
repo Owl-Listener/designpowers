@@ -25,7 +25,7 @@ For a one-off aesthetic reference on a single component, `inspiration-scouting` 
 - **Preview (for the human to view in a browser):** `https://getdesign.md/<slug>/design-md` — the upstream hosted page. Note: it blocks scripted access, so it's a link to hand the user, not something the agent fetches.
 - **Format:** standard `DESIGN.md` — YAML front-matter tokens + the required markdown sections (see `design-md`). Many include extra sections like *Responsive Behavior* and *Iteration Guide*.
 
-The files are organised by category (AI/LLM platforms, Developer tools, Backend/DevOps, Productivity/SaaS, Design tools, Fintech/Crypto, E-commerce, Media/Consumer, Automotive, Retro Web).
+The files are organised by category (AI/LLM platforms, Developer tools, Backend/DevOps, Productivity/SaaS, Design tools, Fintech/Crypto, E-commerce, Media/Consumer, Enterprise/Consulting, Automotive, Retro Web).
 
 ## Process
 
@@ -61,7 +61,7 @@ These are **community-authored, *inspired* interpretations** — the files even 
 
 ### 5. Browse mode (offline) — and let them *see* before picking
 
-If the user just wants to explore ("what can I borrow from?"), **read `library-index.md`** and show the categories and brands from it — no network call. The index groups all brands (AI/LLM, Developer tools, Backend/DevOps, Productivity/SaaS, Design tools, Fintech/Crypto, E-commerce, Media/Consumer, Automotive, Retro Web) with a one-line character each, so you can present a tight menu and let the user pick.
+If the user just wants to explore ("what can I borrow from?"), **read `library-index.md`** and show the categories and brands from it — no network call. The index groups all brands (AI/LLM, Developer tools, Backend/DevOps, Productivity/SaaS, Design tools, Fintech/Crypto, E-commerce, Media/Consumer, Enterprise/Consulting, Automotive, Retro Web) with a one-line character each, so you can present a tight menu and let the user pick.
 
 **Let them preview before committing — two ways:**
 
